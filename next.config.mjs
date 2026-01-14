@@ -8,8 +8,8 @@ const config = {
   async rewrites() {
     return [
       {
-        source: '/docs/:path*.mdx',
-        destination: '/llms.mdx/docs/:path*',
+        source: '/Waskitha/:path*.mdx',
+        destination: '/llms.mdx/Waskitha/:path*',
       },
     ];
   },

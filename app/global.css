@@ -1,3 +1,406 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
+
+:root {
+  /* Primary color: #2596be */
+  --fd-primary-50: 240 249 253; /* #f0f9fd */
+  --fd-primary-100: 224 242 251; /* #e0f2fb */
+  --fd-primary-200: 195 231 248; /* #c3e7f8 */
+  --fd-primary-300: 145 214 243; /* #91d6f3 */
+  --fd-primary-400: 90 189 231; /* #5abd e7 */
+  --fd-primary-500: 37 150 190; /* #2596be - your requested color */
+  --fd-primary-600: 27 121 160; /* #1b79a0 */
+  --fd-primary-700: 22 95 127; /* #165f7f */
+  --fd-primary-800: 18 72 98; /* #124862 */
+  --fd-primary-900: 15 56 76; /* #0f384c */
+
+  /* Primary foreground (text on primary) */
+  --fd-primary-foreground: 255 255 255; /* white */
+
+  /* Clean professional background */
+  --fd-background: 255 255 255; /* white */
+  --fd-docs-background: 255 255 255; /* white for content areas */
+
+  /* Clean muted colors */
+  --fd-muted: 249 250 251; /* #f9fafb */
+  --fd-muted-foreground: 107 114 128; /* #6b7280 */
+
+  /* Clean borders */
+  --fd-border: 229 231 235; /* #e5e7eb */
+
+  /* Clean card styling */
+  --fd-card: 255 255 255; /* white */
+  --fd-card-foreground: 17 24 39; /* #111827 */
+
+  /* Clean accent colors */
+  --fd-accent: 249 250 251; /* #f9fafb */
+  --fd-accent-foreground: 31 41 55; /* #1f2937 */
+
+  /* Gradient variables */
+  --gradient-start: 37 150 190; /* #2596be */
+  --gradient-mid: 64 176 219; /* Lighter blue */
+  --gradient-end: 100 200 235; /* Even lighter blue */
+
+  /* Dark mode gradients */
+  --dark-gradient-start: 15 56 76; /* #0f384c */
+  --dark-gradient-mid: 22 95 127; /* #165f7f */
+  --dark-gradient-end: 27 121 160; /* #1b79a0 */
+
+  /* Interesting effect variables */
+  --glow-color: 37 150 190; /* #2596be */
+  --hover-scale: 1.03;
+  --transition-duration: 0.3s;
+}
+
+.dark {
+  /* Dark mode primary (same hue, adjusted for dark contrast) */
+  --fd-primary-50: 240 249 253; /* #f0f9fd */
+  --fd-primary-100: 224 242 251; /* #e0f2fb */
+  --fd-primary-200: 195 231 248; /* #c3e7f8 */
+  --fd-primary-300: 145 214 243; /* #91d6f3 */
+  --fd-primary-400: 90 189 231; /* #5abde7 */
+  --fd-primary-500: 37 150 190; /* #2596be - your requested color */
+  --fd-primary-600: 45 118 155; /* slightly brighter for dark mode */
+  --fd-primary-700: 56 97 122; /* adjusted for contrast */
+  --fd-primary-800: 30 58 83; /* #1e3a53 */
+  --fd-primary-900: 20 36 52; /* #142434 */
+
+  /* Clean dark background */
+  --fd-background: 17 24 39; /* #111827 */
+  --fd-docs-background: 23 37 58; /* #17253a */
+
+  /* Dark mode text */
+  --fd-foreground: 243 244 246; /* #f3f4f6 */
+  --fd-muted-foreground: 156 163 175; /* #9ca3af */
+
+  /* Clean dark mode borders */
+  --fd-border: 55 65 81; /* #374151 */
+
+  /* Clean dark mode cards */
+  --fd-card: 31 41 55; /* #1f2937 */
+  --fd-card-foreground: 249 250 251; /* #f9fafb */
+
+  /* Clean dark mode accents */
+  --fd-accent: 31 41 55; /* #1f2937 */
+  --fd-accent-foreground: 209 213 219; /* #d1d5db */
+
+  /* Dark mode gradient variables */
+  --gradient-start: 27 121 160; /* #1b79a0 */
+  --gradient-mid: 37 150 190; /* #2596be */
+  --gradient-end: 64 176 219; /* Lighter blue */
+
+  /* Dark mode glow color */
+  --glow-color: 64 176 219; /* Lighter blue for dark mode */
+}
+
+/* Professional gradient backgrounds */
+.bg-gradient-primary {
+  background: linear-gradient(135deg,
+    rgb(var(--gradient-start)) 0%,
+    rgb(var(--gradient-mid)) 50%,
+    rgb(var(--gradient-end)) 100%);
+}
+
+.bg-gradient-radial {
+  background: radial-gradient(circle at center,
+    rgb(var(--gradient-start)) 0%,
+    rgb(var(--gradient-mid)) 50%,
+    rgb(var(--gradient-end)) 100%);
+}
+
+/* Dark mode gradient backgrounds */
+.dark .bg-gradient-primary {
+  background: linear-gradient(135deg,
+    rgb(var(--dark-gradient-start)) 0%,
+    rgb(var(--dark-gradient-mid)) 50%,
+    rgb(var(--dark-gradient-end)) 100%);
+}
+
+.dark .bg-gradient-radial {
+  background: radial-gradient(circle at center,
+    rgb(var(--dark-gradient-start)) 0%,
+    rgb(var(--dark-gradient-mid)) 50%,
+    rgb(var(--dark-gradient-end)) 100%);
+}
+
+/* Interesting hover effects */
+.hover-glow {
+  transition: all var(--transition-duration) ease;
+  position: relative;
+  z-index: 1;
+}
+
+.hover-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity var(--transition-duration) ease;
+  box-shadow: 0 0 20px 5px rgba(var(--glow-color), 0.5);
+}
+
+.hover-glow:hover::before {
+  opacity: 1;
+}
+
+/* Scale effect on hover */
+.hover-scale {
+  transition: transform var(--transition-duration) ease;
+}
+
+.hover-scale:hover {
+  transform: scale(var(--hover-scale));
+}
+
+/* Animated gradient effect */
+.animated-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating animation effect */
+.floating {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Button styling with gradient */
+button[data-button][data-variant="default"] {
+  border-radius: 6px;
+  background: linear-gradient(135deg,
+    rgb(var(--gradient-start)) 0%,
+    rgb(var(--gradient-mid)) 100%) !important;
+  color: white !important;
+  border: none !important;
+  transition: all var(--transition-duration) ease !important;
+}
+
+button[data-button][data-variant="default"]:hover {
+  transform: scale(1.03) !important;
+  box-shadow: 0 10px 20px -5px rgba(var(--glow-color), 0.3) !important;
+}
+
+/* Navigation styling with gradient */
+nav a, [data-nav-item] {
+  position: relative;
+}
+
+nav a::after, [data-nav-item]::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to right,
+    rgb(var(--gradient-start)),
+    rgb(var(--gradient-end)));
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after, [data-nav-item]:hover::after {
+  width: 100%;
+}
+
+/* Clean table styling */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  background: color-mix(in srgb, rgb(var(--fd-card)) 100%, transparent);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+th, td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid color-mix(in srgb, rgb(var(--fd-border)) 50%, transparent);
+}
+
+th {
+  background: linear-gradient(to bottom,
+    rgb(var(--fd-accent)) 0%,
+    color-mix(in srgb, rgb(var(--fd-accent)) 90%, black) 100%);
+  font-weight: 600;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Enhanced code blocks with gradient border */
+code:not([class*="language"]) {
+  background: color-mix(in srgb, rgb(var(--fd-muted)) 100%, transparent) !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  border: 1px solid color-mix(in srgb, rgb(var(--fd-border)) 40%, transparent) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+code:not([class*="language"])::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(var(--gradient-mid), 0.1),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+code:not([class*="language"]):hover::before {
+  left: 100%;
+}
+
+pre {
+  background: color-mix(in srgb, rgb(var(--fd-card)) 100%, transparent) !important;
+  border: 1px solid color-mix(in srgb, rgb(var(--fd-border)) 50%, transparent) !important;
+  border-radius: 6px !important;
+  overflow-x: auto;
+  position: relative;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Enhanced search bar with gradient */
+[data-search] input {
+  transition: all 0.2s ease;
+  border: 1px solid color-mix(in srgb, rgb(var(--fd-border)) 60%, transparent) !important;
+  background: color-mix(in srgb, rgb(var(--fd-background)) 95%, transparent) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+[data-search] input::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(var(--gradient-mid), 0.1),
+    transparent
+  );
+  transition: left 0.5s;
+  z-index: 1;
+}
+
+[data-search] input:focus {
+  border-color: rgb(var(--fd-primary-500)) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, rgb(var(--fd-primary-500)) 20%, transparent) !important;
+  position: relative;
+}
+
+/* Enhanced scrollbar with gradient */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(to bottom,
+    rgb(var(--fd-muted)) 0%,
+    color-mix(in srgb, rgb(var(--fd-muted)) 80%, transparent) 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom,
+    rgb(var(--fd-border)) 0%,
+    rgb(var(--fd-primary-500)) 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom,
+    rgb(var(--fd-primary-500)) 0%,
+    rgb(var(--fd-primary-600)) 100%);
+}
+
+/* Enhanced focus states with gradient */
+:focus-visible {
+  outline: 2px solid rgb(var(--fd-primary-500)) !important;
+  outline-offset: 2px !important;
+  border-radius: 4px !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, rgb(var(--fd-primary-500)) 20%, transparent) !important;
+}
+
+/* Card styling with gradient borders */
+.card-gradient {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.card-gradient::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg,
+    rgb(var(--gradient-start)),
+    rgb(var(--gradient-end)));
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+/* Subtle animated background pattern */
+.bg-pattern {
+  position: relative;
+}
+
+.bg-pattern::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(var(--gradient-mid), 0.05) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(var(--gradient-start), 0.05) 0%, transparent 20%);
+  z-index: -1;
+}
+
+/* Smooth transitions for all elements */
+* {
+  transition: background-color 0.2s ease,
+              border-color 0.2s ease,
+              color 0.2s ease,
+              transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
